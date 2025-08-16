@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: etsy-trend-radar
+    env: python
+    plan: free
+    buildCommand: |
+      pip install -r requirements.txt
+      python -m playwright install chromium
+      python -m playwright install-deps chromium
+    startCommand: python main.py
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./data/etsy_trends.db
+      - key: DEBUG
+        value: false
+      - key: API_SECRET_KEY
+        generateValue: true
+      - key: SCRAPING_DELAY_MIN
+        value: 3
+      - key: SCRAPING_DELAY_MAX
+        value: 7
+      - key: MAX_PAGES_PER_KEYWORD
+        value: 5
+      - key: LOG_LEVEL
+        value: INFO
+      - key: TIMEZONE
+        value: UTC
+      - key: SCRAPING_SCHEDULE
+        value: "0 7 * * *"
+      - key: ANALYSIS_SCHEDULE
+        value: "30 7 * * *"
+      - key: EMAIL_SCHEDULE
+        value: "0 8 * * *"
+    healthCheckPath: /health
+    disk:
+      name: etsy-trends-disk
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

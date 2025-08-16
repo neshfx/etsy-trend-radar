@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  etsy-trends-api:
+    build:
+      context: .
+      target: production
+    container_name: etsy-trends-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./data/etsy_trends.db
+      - LOG_FILE=logs/etsy_trends.log
+      - DEBUG=false
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - etsy-trends-network
+
+  # Optional: Redis for caching (can be enabled if needed)
+  redis:
+    image: redis:7-alpine
+    container_name: etsy-trends-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - etsy-trends-network
+    profiles:
+      - with-redis
+
+  # Optional: PostgreSQL database (alternative to SQLite)
+  postgres:
+    image: postgres:15-alpine
+    container_name: etsy-trends-postgres
+    environment:
+      POSTGRES_DB: etsy_trends
+      POSTGRES_USER: etsy_user
+      POSTGRES_PASSWORD: etsy_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - etsy-trends-network
+    profiles:
+      - with-postgres
+
+  # Optional: Nginx reverse proxy
+  nginx:
+    image: nginx:alpine
+    container_name: etsy-trends-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - etsy-trends-api
+    restart: unless-stopped
+    networks:
+      - etsy-trends-network
+    profiles:
+      - with-nginx
+
+volumes:
+  redis_data:
+  postgres_data:
+
+networks:
+  etsy-trends-network:
+    driver: bridge

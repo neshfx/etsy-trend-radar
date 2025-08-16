@@ -1,0 +1,40 @@
+2025-08-13 22:59:36 | INFO     | main:lifespan:16 - Starting Etsy Trend Radar API...
+2025-08-13 22:59:36 | INFO     | src.models.database:init_db:50 - Database tables created successfully
+2025-08-13 22:59:36 | INFO     | main:lifespan:20 - Database initialized
+2025-08-13 22:59:36 | INFO     | src.jobs.scheduler:add_scheduled_jobs:68 - Scheduled scraping job: 0 7 * * *
+2025-08-13 22:59:36 | INFO     | src.jobs.scheduler:add_scheduled_jobs:78 - Scheduled analysis job: 30 7 * * *
+2025-08-13 22:59:36 | INFO     | src.jobs.scheduler:add_scheduled_jobs:88 - Scheduled email job: 0 8 * * *
+2025-08-13 22:59:36 | INFO     | src.jobs.scheduler:add_scheduled_jobs:98 - Scheduled health check job: every 30 minutes
+2025-08-13 22:59:36 | INFO     | src.jobs.scheduler:start_scheduler:144 - Scheduler started successfully
+2025-08-13 22:59:36 | INFO     | src.jobs.scheduler:start_scheduler:151 - Next execution of 'System Health Check': 2025-08-13 23:00:00+02:00
+2025-08-13 22:59:36 | INFO     | src.jobs.scheduler:start_scheduler:151 - Next execution of 'Daily Etsy Scraping': 2025-08-14 07:00:00+02:00
+2025-08-13 22:59:36 | INFO     | src.jobs.scheduler:start_scheduler:151 - Next execution of 'Daily Trend Analysis': 2025-08-14 07:30:00+02:00
+2025-08-13 22:59:36 | INFO     | src.jobs.scheduler:start_scheduler:151 - Next execution of 'Daily Email Newsletter': 2025-08-14 08:00:00+02:00
+2025-08-13 22:59:36 | INFO     | main:lifespan:24 - Scheduler started
+2025-08-13 23:11:27 | INFO     | src.core.keyword_manager:create_keyword:39 - Created new keyword: handmade jewelry
+2025-08-13 23:11:55 | INFO     | src.core.keyword_manager:create_keyword:39 - Created new keyword: vintage clothing
+2025-08-13 23:11:55 | INFO     | src.core.keyword_manager:create_keyword:39 - Created new keyword: home decor
+2025-08-13 23:11:55 | INFO     | src.core.keyword_manager:create_keyword:39 - Created new keyword: custom gifts
+2025-08-13 23:12:08 | INFO     | src.core.keyword_manager:create_keyword:39 - Created new keyword: art prints
+2025-08-13 23:12:52 | ERROR    | src.services.scraper:start_browser:49 - Failed to start browser: 
+2025-08-13 23:14:41 | INFO     | src.core.trend_analyzer:analyze_trends:84 - Completed trend analysis: 0 keywords analyzed
+2025-08-13 23:15:01 | ERROR    | src.services.email_service:send_test_email:526 - Error sending test email: 3 validation errors for TrendResponse
+keyword_obj.is_active
+  Input should be a valid boolean [type=bool_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.5/v/bool_type
+keyword_obj.priority
+  Input should be a valid integer [type=int_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.5/v/int_type
+keyword_obj.created_at
+  Input should be a valid datetime [type=datetime_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.5/v/datetime_type
+2025-08-13 23:15:01 | ERROR    | src.api.endpoints.email:send_test_email:75 - Email service error: Failed to send test email: 3 validation errors for TrendResponse
+keyword_obj.is_active
+  Input should be a valid boolean [type=bool_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.5/v/bool_type
+keyword_obj.priority
+  Input should be a valid integer [type=int_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.5/v/int_type
+keyword_obj.created_at
+  Input should be a valid datetime [type=datetime_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.5/v/datetime_type

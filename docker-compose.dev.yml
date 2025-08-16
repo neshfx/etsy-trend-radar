@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  etsy-trends-dev:
+    build:
+      context: .
+      target: development
+    container_name: etsy-trends-dev
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./data/etsy_trends_dev.db
+      - LOG_FILE=logs/etsy_trends_dev.log
+      - DEBUG=true
+      - LOG_LEVEL=DEBUG
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - /app/src/tests/__pycache__
+      - /app/src/__pycache__
+    restart: unless-stopped
+    networks:
+      - etsy-trends-dev-network
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+  # Test runner service
+  test-runner:
+    build:
+      context: .
+      target: development
+    container_name: etsy-trends-test
+    environment:
+      - DATABASE_URL=sqlite:///./test_etsy_trends.db
+      - LOG_LEVEL=ERROR
+    volumes:
+      - .:/app
+    working_dir: /app
+    networks:
+      - etsy-trends-dev-network
+    profiles:
+      - testing
+    command: ["pytest", "-v", "--tb=short"]
+
+networks:
+  etsy-trends-dev-network:
+    driver: bridge
